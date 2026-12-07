@@ -10,7 +10,8 @@ const SHIPPING_FEE = 3000;
 const BRANDS = [...new Set(PRODUCTS.map(p => p.brand))];
 
 const filters = { category: '전체', brands: new Set(), maxPrice: 300000, size: null, query: '', sort: 'popular' };
-let cart = JSON.parse(localStorage.getItem('steplab-cart') || '[]');
+let cart = [];
+try { cart = JSON.parse(localStorage.getItem('steplab-cart') || '[]'); } catch { cart = []; }
 
 /* ---------- 필터 UI ---------- */
 function renderFilterControls() {
@@ -159,7 +160,10 @@ function openProduct(id) {
 }
 
 /* ---------- 장바구니 ---------- */
-const saveCart = () => { localStorage.setItem('steplab-cart', JSON.stringify(cart)); renderCart(); };
+const saveCart = () => {
+  try { localStorage.setItem('steplab-cart', JSON.stringify(cart)); } catch {}
+  renderCart();
+};
 const keyOf = i => `${i.id}-${i.color}-${i.size}`;
 
 function addToCart(item) {
